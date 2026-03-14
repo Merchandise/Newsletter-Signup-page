@@ -4,6 +4,7 @@
   "description": "Newsletter app",
   "main": "app.js",
   "scripts": {
+    "start": "node app.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "Obinna",
@@ -11,6 +12,7 @@
   "type": "module",
   "dependencies": {
     "body-parser": "^2.2.2",
+    "dotenv": "^17.3.1",
     "express": "^5.2.1",
     "netlify-cli": "^24.2.0",
     "request": "^2.88.2"

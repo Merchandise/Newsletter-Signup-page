@@ -2,6 +2,9 @@ import express from "express";
 import bodyParser from "body-parser";
 import path from "path";
 import { fileURLToPath } from "url";
+import dotenv from "dotenv";
+dotenv.config();
+const apiKey = process.env.API_KEY;
 
 const app = express();
 
@@ -43,7 +46,7 @@ app.post("/", async (req, res) => {
         const response = await fetch(url, {
             method: "POST",
             headers: {
-                "Authorization": "Basic " + Buffer.from("Obinna:44cd4a5afc7e6dacdd798a91ea1b4860-us2").toString("base64"),
+                "Authorization": "Basic " + Buffer.from(`Obinna:${apiKey}`).toString("base64"),
                 "Content-Type": "application/json"
             },
             body: JSONdata
@@ -69,13 +72,6 @@ app.post("/failure.html", (req, res)=>{
     res.redirect("/");
 })
 
-app.listen(4000, () => {
+app.listen(process.env.PORT || 4000, () => {
     console.log("Server started on Port 4000.");
 });
-
-
-//API KEY
-// 44cd4a5afc7e6dacdd798a91ea1b4860-us2
-
-//LIST ID
-//b75a8969f4
